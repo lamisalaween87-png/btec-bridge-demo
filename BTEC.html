@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BTEC Bridge | معيار بيتك - الشرح المتكيّف وإدارة مشاريع BTEC</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef3fa;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #0d9488;
+      --ai-purple: #6d28d9;
+      --ai-soft: #f5f3ff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dbe4f0;
+      --pass-bg: #dcfce7;
+      --pass-text: #166534;
+      --merit-bg: #dbeafe;
+      --merit-text: #1e40af;
+      --dist-bg: #fef3c7;
+      --dist-text: #92400e;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* Navbar */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-soft);
+      color: var(--primary);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1200px;
+      margin: 26px auto;
+      padding: 0 20px 50px;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Layouts */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 36px 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h1 {
+      font-size: 1.9rem;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      max-width: 780px;
+      opacity: 0.94;
+      font-size: 1.05rem;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      border: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.93rem;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-ai {
+      background: linear-gradient(135deg, var(--ai-purple), var(--primary));
+      color: #fff;
+    }
+
+    .btn-ai:hover {
+      opacity: 0.92;
+    }
+
+    .btn-light {
+      background: #fff;
+      color: var(--primary-dark);
+    }
+
+    .btn-light:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-soft);
+    }
+
+    .btn-warning {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .btn-warning:hover {
+      background: #fde68a;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .badge-pass { background: var(--pass-bg); color: var(--pass-text); }
+    .badge-merit { background: var(--merit-bg); color: var(--merit-text); }
+    .badge-dist { background: var(--dist-bg); color: var(--dist-text); }
+    .badge-ai { background: var(--ai-soft); color: var(--ai-purple); border: 1px solid #ddd6fe; }
+
+    /* Form Elements */
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    select, input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    textarea {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    /* Decoder Result Box */
+    .decoder-box {
+      background: var(--surface-soft);
+      border-right: 4px solid var(--primary);
+      padding: 16px;
+      border-radius: 10px;
+      margin-top: 12px;
+    }
+
+    /* Adaptive AI Companion Box */
+    .ai-companion-box {
+      background: linear-gradient(180deg, #faf8ff 0%, #f3f0ff 100%);
+      border: 1px solid #ddd6fe;
+      border-right: 5px solid var(--ai-purple);
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 18px;
+    }
+
+    .ai-modes-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .mode-btn {
+      background: #fff;
+      border: 1px solid #c4b5fd;
+      color: var(--ai-purple);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .mode-btn:hover {
+      background: #ede9fe;
+    }
+
+    .mode-btn.active {
+      background: var(--ai-purple);
+      color: #fff;
+      border-color: var(--ai-purple);
+    }
+
+    .ai-response-area {
+      background: #fff;
+      border: 1px solid #e9d5ff;
+      border-radius: 10px;
+      padding: 15px;
+      margin-top: 10px;
+    }
+
+    .visual-map {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .map-node {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      color: #1e3a8a;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .map-arrow {
+      font-weight: 900;
+      color: var(--ai-purple);
+      font-size: 1.2rem;
+    }
+
+    .ai-guardrail-note {
+      font-size: 0.82rem;
+      color: #5b21b6;
+      background: #ede9fe;
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-top: 10px;
+      display: inline-block;
+    }
+
+    .compare-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .weak-example {
+      background: #fff5f5;
+      border: 1px solid #fecaca;
+      padding: 14px;
+      border-radius: 10px;
+    }
+
+    .strong-example {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 14px;
+      border-radius: 10px;
+    }
+
+    /* Checklist */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 4px;
+      cursor: pointer;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      background: #e2e8f0;
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      margin: 8px 0 14px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Teacher Bars */
+    .stat-row {
+      margin-bottom: 14px;
+    }
+
+    .stat-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    .bar-bg {
+      background: #e2e8f0;
+      height: 14px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 8px;
+      transition: width 0.4s ease;
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      text-align: right;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.93rem;
+    }
+
+    th {
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+    }
+
+    .alert-box {
+      padding: 12px 15px;
+      border-radius: 10px;
+      margin-top: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .alert-info { background: #e0f2fe; color: #075985; }
+    .alert-success { background: #dcfce7; color: #166534; }
+    .alert-warn { background: #fef3c7; color: #92400e; }
+
+    .small-muted {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .evidence-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      margin: 4px;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <span class="brand-badge">BTEC Bridge</span>
+        <span>معيار بيتك | الشرح المتكيّف</span>
+      </div>
+      <nav>
+        <button class="nav-btn active" onclick="showPage('home', this)">الرئيسية</button>
+        <button class="nav-btn" onclick="showPage('decoder', this)">مفكك المعايير + AI</button>
+        <button class="nav-btn" onclick="showPage('portfolio', this)">مساحة مشروعي</button>
+        <button class="nav-btn" onclick="showPage('teacher', this)">لوحة المعلم</button>
+        <button class="nav-btn" onclick="showPage('guides', this)">الأدلة والقاموس</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 1. الصفحة الرئيسية -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <h1>حوّل معايير BTEC من نصوص معقدة إلى فهم حقيقي وخطوة أولى واضحة</h1>
+        <p>
+          مساعد تعلّم ذكي لطلاب ومعلمي BTEC: يبسّط متطلبات المهام والمعايير، يغيّر أسلوب الشرح تلقائياً حسب طريقة فهم كل طالب دون كتابة الحل مكانه، ويكشف للمعلم نقاط الصعوبة في الصف.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-light" onclick="goToNav('decoder')">ابدأ كطالب: جرّب الشرح المتكيّف</button>
+          <button class="btn btn-primary" onclick="goToNav('teacher')">ادخل كمعلم: مؤشرات الصف</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge badge-ai">ميزة AI المتكيّفة</span>
+          <h3 style="margin: 10px 0 6px;">1. شرح يتكيّف مع أسلوبك</h3>
+          <p class="small-muted">
+            إذا لم تفهم المعيار من أول مرة، يبدّل المساعد الذكي أسلوبه بين: لغة مبسطة، مثال واقعي، خطوات مرقمة، أو خريطة بصرية.
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge badge-merit">للطالب</span>
+          <h3 style="margin: 10px 0 6px;">2. بناء التقرير وربط الأدلة</h3>
+          <p class="small-muted">
+            اكتب تقريرك مقسّماً حسب كل معيار، أرفق لقطات الشاشة والأكواد، وافحص جاهزيتك قبل التسليم.
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge badge-dist">للمعلم</span>
+          <h3 style="margin: 10px 0 6px;">3. رادار صعوبات الطلاب</h3>
+          <p class="small-muted">
+            اعرف أي معيار وأي أسلوب شرح يفضله طلابك لتعيد شرحه في الحصة بفاعلية ودون انتهاك الخصوصية.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>كيف يعمل مسار التعلّم المتكيّف (Adaptive Learning Path)؟</h3>
+        <div class="visual-map" style="margin-top: 14px;">
+          <div class="map-node">1. اشرح المعيار</div>
+          <span class="map-arrow">←</span>
+          <div class="map-node">2. تحقق من الفهم</div>
+          <span class="map-arrow">←</span>
+          <div class="map-node" style="background:#f5f3ff; border-color:#c4b5fd; color:#5b21b6;">3. غيّر أسلوب الشرح إذا لزم</div>
+          <span class="map-arrow">←</span>
+          <div class="map-node" style="background:#dcfce7; border-color:#86efac; color:#166534;">4. طبّق واكتب بنفسك</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. صفحة مفكك المعايير + الشرح المتكيّف -->
+    <section id="decoder" class="page">
+      <div class="card">
+        <h2>مفكك المعايير ومساعد الشرح المتكيّف (Adaptive AI Companion)</h2>
+        <p class="small-muted" style="margin-bottom: 14px;">
+          اختر الوحدة والمعيار، ثم استخدم مساعد الذكاء الاصطناعي لتغيير طريقة الشرح حتى تصل الفكرة بوضوح.
+        </p>
+
+        <div class="grid-2">
+          <div>
+            <label for="unitSelect">اختر الوحدة الدراسية:</label>
+            <select id="unitSelect" onchange="updateCriteriaOptions()">
+              <option value="web">الوحدة 6: تطوير المواقع الإلكترونية (Website Development)</option>
+              <option value="net">الوحدة 2: الشبكات وأنظمة الاتصال (Networking)</option>
+              <option value="prog">الوحدة 4: البرمجة وحل المشكلات (Programming)</option>
+            </select>
+          </div>
+          <div>
+            <label for="criterionSelect">اختر المعيار المطلوب:</label>
+            <select id="criterionSelect" onchange="renderCriterionDetails()"></select>
+          </div>
+        </div>
+
+        <div id="criterionOutput"></div>
+      </div>
+
+      <!-- مترجم سريع لأي نص معيار يلصقه الطالب -->
+      <div class="card">
+        <h3>مساعد AI الفوري لأي نص معيار من ملفك (Assignment Brief)</h3>
+        <p class="small-muted" style="margin-bottom: 10px;">
+          الصق جملة المعيار بالإنجليزية وسيقوم المساعد بتبسيطها واقتراح أول خطوة لك دون كتابة الحل:
+        </p>
+        <input type="text" id="customBriefInput" placeholder="مثال: Evaluate how legislation influences professional practice, justifying your recommendations..." />
+        <button class="btn btn-ai" onclick="analyzeCustomSentence()">فكّك المعيار بالذكاء الاصطناعي</button>
+        <div id="customSentenceResult"></div>
+      </div>
+    </section>
+
+    <!-- 3. صفحة مساحة مشروعي -->
+    <section id="portfolio" class="page">
+      <div class="grid-2">
+        <div class="card">
+          <h2>مساحة بناء التقرير والمشروع</h2>
+          <p class="small-muted" style="margin-bottom: 12px;">
+            اكتب إجابتك لكل معيار بشكل منظم، وأرفق أدلة التنفيذ، ثم افحص جاهزية ملفك قبل التسليم.
+          </p>
+
+          <label for="projectCriterion">المعيار الذي تعمل عليه حالياً:</label>
+          <select id="projectCriterion" onchange="loadDraftForCriterion()">
+            <option value="P1">P1 - شرح المبادئ والمتطلبات الأساسية</option>
+            <option value="M1">M1 - تحليل الخيارات والتقنيات المستخدمة</option>
+            <option value="D1">D1 - تقييم الحل وتبرير القرارات والتحسينات</option>
+          </select>
+
+          <div id="writingPromptHint" class="alert-box alert-info" style="margin-bottom: 12px;"></div>
+
+          <label for="draftText">مسودة التقرير لهذا المعيار:</label>
+          <textarea id="draftText" placeholder="اكتب هنا شرحك أو تحليلك أو تقييمك بناءً على مشروعك العملي..."></textarea>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button class="btn btn-primary" onclick="saveDraft()">حفظ المسودة</button>
+            <button class="btn btn-outline" onclick="runSmartCheck()">فحص الجاهزية قبل التسليم</button>
+          </div>
+
+          <div id="smartCheckOutput"></div>
+        </div>
+
+        <div class="card">
+          <h3>خزنة أدلة التنفيذ (Evidence Vault)</h3>
+          <p class="small-muted" style="margin-bottom: 10px;">
+            وثّق كل دليل عملي (صورة، كود، مخطط شبكة) واربطه بالمعيار مع وصف واضح للمقيّم:
+          </p>
+          <input type="text" id="evidenceTitle" placeholder="اسم الدليل (مثال: لقطة شاشة لاختبار Ping في Packet Tracer)" />
+          <select id="evidenceCriterion">
+            <option value="P1">مرتبط بمعيار P1</option>
+            <option value="M1">مرتبط بمعيار M1</option>
+            <option value="D1">مرتبط بمعيار D1</option>
+          </select>
+          <button class="btn btn-primary" onclick="addEvidence()">+ إضافة الدليل للملف</button>
+
+          <div id="evidenceList" style="margin-top: 14px;"></div>
+
+          <hr style="border: none; border-top: 1px solid var(--border); margin: 20px 0;" />
+
+          <h3>متتبع إنجاز الوحدة</h3>
+          <div class="progress-wrap">
+            <div class="progress-bar" id="unitProgressBar"></div>
+          </div>
+          <p class="small-muted" id="unitProgressText">نسبة الجاهزية: 0%</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. صفحة لوحة المعلم -->
+    <section id="teacher" class="page">
+      <div class="card">
+        <h2>لوحة المعلم (Teacher Insights & Privacy by Design)</h2>
+        <p class="small-muted">
+          تعرض مؤشرات مجمّعة على مستوى الصف حول أكثر المعايير صعوبة وأكثر أساليب الشرح التي ساعدت الطلاب، دون عرض محادثات الطلاب الخاصة.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>رادار صعوبات الطلاب (أكثر المعايير غير المفهومة)</h3>
+          <p class="small-muted" style="margin-bottom: 14px;">
+            تتحدث هذه النسب تلقائياً عندما يضغط الطلاب على "لم أفهم بعد — غيّر أسلوب الشرح".
+          </p>
+          <div id="teacherStatsContainer"></div>
+          <div class="alert-box alert-warn" id="teacherRecommendation"></div>
+          <div style="margin-top:12px;">
+            <strong>أساليب الشرح الأكثر فاعلية لدى طلاب الصف:</strong>
+            <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:8px;" id="helpfulStylesStats"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>مولّد خطة شرح المعيار للحصة</h3>
+          <p class="small-muted" style="margin-bottom: 10px;">
+            اختر المعيار الذي تعثر فيه الطلاب لتوليد نقاط شرح سريعة وسؤال نقاش صفي:
+          </p>
+          <select id="teacherLessonSelect" onchange="generateTeacherKit()">
+            <option value="D1">معيار D1 (التقييم والتبرير - Distinction)</option>
+            <option value="M1">معيار M1 (التحليل والمقارنة - Merit)</option>
+            <option value="P1">معيار P1 (الشرح والتطبيق الأساسي - Pass)</option>
+          </select>
+          <div id="teacherKitOutput" class="decoder-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. صفحة الأدلة والقاموس -->
+    <section id="guides" class="page">
+      <div class="card">
+        <h2>قاموس أفعال التقييم في BTEC (Command Verbs)</h2>
+        <p class="small-muted" style="margin-bottom: 10px;">
+          أكبر سبب لفقدان الدرجات هو الخلط بين الفعل المطلوب في المعيار. هذا الجدول يلخص الفرق بدقة:
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>الفعل بالإنجليزية</th>
+              <th>الترجمة</th>
+              <th>المستوى الشائع</th>
+              <th>ماذا يجب أن تفعل في التقرير؟</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Identify / Outline</strong></td>
+              <td>حدّد / اذكر بإيجاز</td>
+              <td><span class="badge badge-pass">Pass</span></td>
+              <td>ذكر النقاط أو المكونات الأساسية بوضوح دون توسع تحليلي.</td>
+            </tr>
+            <tr>
+              <td><strong>Describe / Explain</strong></td>
+              <td>صِف / اشرح</td>
+              <td><span class="badge badge-pass">Pass</span></td>
+              <td>توضيح "كيف" و"لماذا" يعمل الشيء مع خطوات وأمثلة من عملك.</td>
+            </tr>
+            <tr>
+              <td><strong>Compare / Analyse</strong></td>
+              <td>قارن / حلّل</td>
+              <td><span class="badge badge-merit">Merit</span></td>
+              <td>تفكيك الموضوع لعناصر، ذكر الإيجابيات والسلبيات، وربط الأسباب بالنتائج.</td>
+            </tr>
+            <tr>
+              <td><strong>Evaluate / Justify</strong></td>
+              <td>قيّم / برّر</td>
+              <td><span class="badge badge-dist">Distinction</span></td>
+              <td>إصدار حكم مدعوم بالأدلة، تبرير اختيارك دون البدائل، واقتراح تحسينات مستقبلية.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>مبدأ الأمانة الأكاديمية في المنصة</h3>
+        <div class="decoder-box" style="border-right-color: var(--ai-purple);">
+          <strong>نحن نشرح لك المطلوب ونفتح لك الخطوة الأولى، ولا نكتب الواجب بدلاً عنك:</strong><br />
+          كل شاشة تنتهي بخطوة عملية تنفذها بنفسك؛ لأن الفهم الحقيقي هو ما يمنحك الثقة في المشروع والمناقشة.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // بيانات المعايير مع 4 أساليب شرح متكيفة بالذكاء الاصطناعي لكل معيار
+    const criteriaData = {
+      web: [
+        {
+          code: "P1",
+          level: "Pass",
+          badgeClass: "badge-pass",
+          en: "Explain the principles of website design and target audience requirements.",
+          ar: "اشرح مبادئ تصميم المواقع الإلكترونية ومتطلبات الفئة المستهدفة.",
+          adaptive: {
+            plain: "ببساطة: المطلوب منك توضّح <strong>مين الناس اللي رح يستخدموا موقعك</strong>، و<strong>ليش اخترت شكل الألوان والقوائم والخطوط</strong> بحيث تناسبهم وتسهل عليهم الاستخدام.",
+            scenario: "<strong>مثال من الواقع:</strong> تخيّل إنك بتصمم موقع لمكتبة مدرسية؛ الطلاب بيدخلوا من الموبايل بسرعة، فبتخلي زر البحث كبير وواضح فوق، والألوان هادية للقراءة. هذا هو ربط التصميم بالفئة المستهدفة.",
+            steps: [
+              "الخطوة 1: حدّد الفئة المستهدفة لموقعك (العمر، الهدف، الجهاز المستخدم).",
+              "الخطوة 2: اختر 3 مبادئ تصميم طبقتها (مثل التناسق، سهولة التنقل، وتجاوب الشاشة).",
+              "الخطوة 3: اكتب فقرة قصيرة تشرح كيف خدم كل مبدأ جمهورك."
+            ],
+            map: ["تحديد الجمهور المستهدف", "اختيار مبادئ التصميم المناسبة", "شرح أثرها على سهولة التصفح"]
+          },
+          assessorLooksFor: [
+            "تحديد الفئة المستهدفة للموقع (العمر، الاحتياجات، طريقة التصفح).",
+            "شرح مبادئ التصميم مثل التناسق البصري، سهولة التنقل (Navigation)، وتجاوب الشاشات (Responsive Design).",
+            "ربط كل مبدأ بمثال حقيقي من الموقع الذي ستصممه."
+          ],
+          weakExample: "الموقع يجب أن يكون جميلاً وألوانه مريحة وسهل الاستخدام للناس.",
+          strongExample: "يستهدف الموقع طلاب الثانوية، لذلك اعتمدنا قائمة تنقل علوية ثابتة (Sticky Navbar) لتقليل النقرات، وتباين ألوان عالٍ بين النص والخلفية لضمان وضوح القراءة على الهواتف والحواسيب."
+        },
+        {
+          code: "M1",
+          level: "Merit",
+          badgeClass: "badge-merit",
+          en: "Analyse how different web technologies and layout choices affect user experience.",
+          ar: "حلّل كيف تؤثر تقنيات الويب المختلفة وخيارات التخطيط على تجربة المستخدم.",
+          adaptive: {
+            plain: "ببساطة: لا تحكي بس شو استخدمت؛ المطلوب <strong>تقارن بين طريقتين في التصميم أو البرمجة</strong> وتحلل كيف أثّر اختيارك على سرعة وراحة المستخدم.",
+            scenario: "<strong>مثال من الواقع:</strong> زي الفرق بين محل مرتب بأقسام واضحة ومحل كل بضاعته فوق بعض؛ استخدام CSS Grid أو Flexbox يرتب العناصر تلقائياً على الهاتف واللابتوب عكس التصميم الثابت القديم.",
+            steps: [
+              "الخطوة 1: اختر تقنيتين أو أسلوبين للتخطيط (مثلاً CSS Grid مقابل الجداول أو التصميم الثابت).",
+              "الخطوة 2: اذكر ميزة وعيب لكل أسلوب.",
+              "الخطوة 3: اشرح كيف انعكس اختيارك على تجربة المستخدم في موقعك."
+            ],
+            map: ["مقارنة خيارين تقنيين", "تحليل الإيجابيات والسلبيات", "النتيجة على تجربة المستخدم (UX)"]
+          },
+          assessorLooksFor: [
+            "تحليل العلاقة بين بنية الصفحة (HTML/CSS Grid/Flexbox) وسرعة وصول المستخدم للمعلومة.",
+            "مقارنة خيارين للتصميم أو التقنية مع ذكر الإيجابيات والسلبيات لكل خيار.",
+            "تقديم أمثلة واضحة من صفحات مشروعك."
+          ],
+          weakExample: "استخدمت CSS لتنسيق الصفحة لأنه أفضل من HTML لوحده.",
+          strongExample: "مقارنةً باستخدام الجداول التقليدية للتخطيط، وفّر استخدام CSS Grid مرونة أعلى في إعادة ترتيب البطاقات تلقائياً على الشاشات الصغيرة، مما حسّن تجربة المستخدم (UX) ومنع التمرير الأفقي المزعج."
+        },
+        {
+          code: "D1",
+          level: "Distinction",
+          badgeClass: "badge-dist",
+          en: "Evaluate the final website design against client requirements and justify improvements.",
+          ar: "قيّم تصميم الموقع النهائي مقارنة بمتطلبات العميل وبرّر التحسينات المقترحة.",
+          adaptive: {
+            plain: "ببساطة: المطلوب تكون <strong>حكم موضوعي</strong> على موقعك بعد تجربته؛ تقول شو نجح فعلاً بالأدلة، شو النقص اللي ظهر، وتبرر ليش اقتراحاتك القادمة رح تحسّنه.",
+            scenario: "<strong>مثال من الواقع:</strong> بعد ما جرب 5 طلاب موقعك، 4 منهم لقوا المعلومات بسرعة بس واحد تأخر بالبحث؛ هنا بتحكم إن التصميم نجح بنسبة عالية وتبرر إضافة شريط بحث فوري كتحسين.",
+            steps: [
+              "الخطوة 1: قارن موقعك النهائي بقائمة متطلبات العميل نقطة بنقطة.",
+              "الخطوة 2: اذكر نتيجة اختبار حقيقي (سرعة، تجاوب، أو رأي مستخدمين).",
+              "الخطوة 3: اقترح تحسينين مستقبليين وبرّر سبب أهميتهما."
+            ],
+            map: ["مقارنة بمتطلبات العميل", "دليل من الاختبار الفعلي", "حكم موضوعي + تحسينات مبررة"]
+          },
+          assessorLooksFor: [
+            "تقييم موضوعي لنقاط القوة والضعف في الموقع بعد الاختبار الفعلي.",
+            "تبرير القرارات التقنية والتصميمية بالأدلة (مثل سرعة التحميل أو ملاحظات المستخدمين).",
+            "اقتراح تحسينات مستقبلية واقعية ومبررة."
+          ],
+          weakExample: "موقعي ممتاز وحقق كل المطلوب ولا يوجد فيه أي مشاكل.",
+          strongExample: "حقق الموقع 95% من متطلبات العميل من حيث وضوح المحتوى وسرعة التنقل، إلا أن اختبار المستخدمين أظهر حاجة لإضافة شريط بحث فوري. مستقبلاً يمكن دمج البحث الديناميكي لتقليل زمن الوصول للمعلومة بنسبة 40%."
+        }
+      ],
+      net: [
+        {
+          code: "P1",
+          level: "Pass",
+          badgeClass: "badge-pass",
+          en: "Explain the function of key networking devices and topologies in a LAN.",
+          ar: "اشرح وظيفة أجهزة الشبكة الأساسية وطوبولوجيا الشبكة في الشبكة المحلية (LAN).",
+          adaptive: {
+            plain: "ببساطة: اشرح شو وظيفة كل جهاز أساسي بالشبكة (Switch, Router, Access Point) وكيف الأجهزة موصولة مع بعض داخل المختبر أو المدرسة.",
+            scenario: "<strong>مثال من الواقع:</strong> الـ Switch زي موزع البريد الداخلي داخل نفس العمارة (يربط أجهزة المختبر ببعض)، أما الـ Router فهو بوابة العمارة اللي بتوصلك بالشارع والإنترنت الخارجي.",
+            steps: [
+              "الخطوة 1: ارسم أو التقط صورة لمخطط الشبكة في Packet Tracer.",
+              "الخطوة 2: عرّف وظيفة Switch و Router و Access Point بلغة دقيقة.",
+              "الخطوة 3: اشرح نوع التوصيل (Star Topology) وليش هو مناسب."
+            ],
+            map: ["أجهزة الشبكة (Switch/Router)", "شكل التوصيل (Star Topology)", "مثال من مخطط المختبر"]
+          },
+          assessorLooksFor: [
+            "شرح دور كل من Switch و Router و Access Point بدقة.",
+            "توضيح شكل التوصيل (مثل Star Topology) ومميزاته في بيئة العمل أو المدرسة.",
+            "إرفاق مخطط يوضح الأجهزة المتصلة."
+          ],
+          weakExample: "الراوتر يعطي إنترنت والسويتش يربط الأجهزة ببعضها.",
+          strongExample: "يعمل الـ Switch في الطبقة الثانية (Layer 2) لربط أجهزة المختبر داخل نفس الشبكة المحلية عبر عناوين MAC، بينما يقوم الـ Router بتوجيه البيانات بين الشبكات المختلفة وإدارة عناوين IP."
+        },
+        {
+          code: "M1",
+          level: "Merit",
+          badgeClass: "badge-merit",
+          en: "Analyse how IP addressing schemes and VLANs improve network performance and security.",
+          ar: "حلّل كيف تحسّن خطط عنونة IP والشبكات الافتراضية (VLANs) أداء الشبكة وأمانها.",
+          adaptive: {
+            plain: "ببساطة: حلّل كيف تقسيم الشبكة لأقسام معزولة (VLANs) وترتيب عناوين IP بيخلي الشبكة أسرع وأكثر أماناً بدل ما تكون كل الأجهزة مفتوحة على بعض.",
+            scenario: "<strong>مثال من الواقع:</strong> زي فصل غرف الإدارة عن قاعات الطلاب في المدرسة؛ لو صار ضغط أو محاولة دخول من قاعة الطلاب، ملفات الإدارة بتظل معزولة ومحمية.",
+            steps: [
+              "الخطوة 1: وضّح خطة الـ IP والـ VLANs اللي قسمتها (مثلاً VLAN 10 للإدارة، VLAN 20 للطلاب).",
+              "الخطوة 2: حلّل كيف قلّل هذا التقسيم من الازدحام (Broadcast).",
+              "الخطوة 3: اشرح كيف رفع الأمان بمنع الوصول غير المصرح به."
+            ],
+            map: ["تقسيم VLANs وعناوين IP", "تقليل الازدحام (الأداء)", "عزل البيانات (الأمان)"]
+          },
+          assessorLooksFor: [
+            "تحليل أثر تقسيم الشبكة (Subnetting / VLANs) على تقليل الازدحام (Broadcast Traffic).",
+            "شرح كيف يعزل تقسيم الشبكة بيانات الإدارة عن بيانات الطلاب.",
+            "دعم التحليل بأمثلة من محاكاة Cisco Packet Tracer."
+          ],
+          weakExample: "استخدمنا VLAN لأنها تجعل الشبكة أسرع وأكثر أماناً.",
+          strongExample: "تقسيم الشبكة إلى VLAN للإدارة وأخرى للطلاب يقلل حجم البث العام (Broadcast Domain)، مما يرفع كفاءة عرض النطاق الترددي ويمنع وصول أجهزة الطلاب مباشرة إلى خوادم الإدارة."
+        },
+        {
+          code: "D1",
+          level: "Distinction",
+          badgeClass: "badge-dist",
+          en: "Evaluate the implemented network design and justify security and scalability upgrades.",
+          ar: "قيّم تصميم الشبكة المنفذ وبرّر ترقيات الأمان وقابلية التوسع المستقبلية.",
+          adaptive: {
+            plain: "ببساطة: اختبر شبكتك، احكم على كفاءتها بالأدلة، واكشف أي نقطة ضعف لو زاد عدد الأجهزة مستقبلاً، ثم برّر الحل المقترح.",
+            scenario: "<strong>مثال من الواقع:</strong> إذا كل المدرسة شابكة على سويتش رئيسي واحد وتعطل، المدرسة كلها بتفصل؛ تبرير إضافة خط احتياطي أو Port Security هو جوهر الـ Distinction.",
+            steps: [
+              "الخطوة 1: اعرض نتائج اختبارات الاتصال (Ping) الناجحة والفاشلة المقصودة بين VLANs.",
+              "الخطوة 2: حدّد نقطة ضعف في التصميم الحالي.",
+              "الخطوة 3: اقترح ترقية للأمان والتوسع وبرّر فائدتها."
+            ],
+            map: ["نتائج اختبار الشبكة", "كشف نقاط الضعف", "تبرير ترقيات الأمان والتوسع"]
+          },
+          assessorLooksFor: [
+            "تقييم أداء الشبكة بناءً على اختبارات الاتصال (Ping / Simulation).",
+            "تحديد نقاط الضعف المحتملة (مثل نقطة فشل واحدة Single Point of Failure).",
+            "تبرير حلول التوسع والأمان المقترحة."
+          ],
+          weakExample: "الشبكة تعمل بنجاح ونجح اختبار Ping بين جميع الأجهزة.",
+          strongExample: "أظهرت اختبارات المحاكاة استقرار الاتصال بين الأقسام، لكن الاعتماد على موزع رئيسي واحد يمثل نقطة فشل محتملة؛ لذا نبرر إضافة مسار احتياطي (Redundant Link) وتفعيل Port Security لحماية المنافذ."
+        }
+      ],
+      prog: [
+        {
+          code: "P1",
+          level: "Pass",
+          badgeClass: "badge-pass",
+          en: "Explain how variables, loops, and conditional statements are used in your program.",
+          ar: "اشرح كيف تُستخدم المتغيرات والحلقات التكرارية والجمل الشرطية في برنامجك.",
+          adaptive: {
+            plain: "ببساطة: خذ لقطة من كودك واشرح للمقيّم: وين خزّنت البيانات (متغيرات)، كيف خليت البرنامج يقرر (if)، وكيف خليته يكرر خطوة (loops).",
+            scenario: "<strong>مثال من الواقع:</strong> في برنامج حساب معدل الطالب: المتغير يخزن العلامة، جملة if تفحص إذا العلامة ناجحة أو راسبة، وحلقة for تمر على كل المواد.",
+            steps: [
+              "الخطوة 1: ضع صورة أو نص قصير من كودك الحقيقي.",
+              "الخطوة 2: سمِّ متغيرين ونوع بيانات كل واحد.",
+              "الخطوة 3: اشرح جملة شرطية وحلقة تكرارية ودورهما في تشغيل البرنامج."
+            ],
+            map: ["المتغيرات (تخزين البيانات)", "الجمل الشرطية (اتخاذ القرار)", "الحلقات (التكرار المنظم)"]
+          },
+          assessorLooksFor: [
+            "عرض مقتطفات كود حقيقية من مشروعك.",
+            "شرح وظيفة المتغيرات وأنواع البيانات المستخدمة.",
+            "توضيح كيف تتحكم الجمل الشرطية والحلقات في سير البرنامج."
+          ],
+          weakExample: "استخدمت جملة if للتحقق من الشرط وحلقة for لتكرار الكود.",
+          strongExample: "استخدمنا المتغير score من نوع Integer لتخزين النقاط، وحلقة while لتكرار إدخال البيانات حتى يدخل المستخدم قيمة صحيحة تتحقق منها جملة if."
+        },
+        {
+          code: "M1",
+          level: "Merit",
+          badgeClass: "badge-merit",
+          en: "Analyse how modular programming (functions) improves code maintainability and debugging.",
+          ar: "حلّل كيف تحسّن البرمجة التركيبية (الدوال Functions) صيانة الكود واكتشاف الأخطاء.",
+          adaptive: {
+            plain: "ببساطة: حلّل ليش تقسيم الكود إلى دوال (Functions) أحسن من كتابة كل الكود بصفحة وحدة طويلة؛ وكيف سهّل عليك اكتشاف الأخطاء وتعديلها.",
+            scenario: "<strong>مثال من الواقع:</strong> زي تقسيم البيت لغرف بدل صالة وحدة؛ لو صار عطل بالكهرباء بغرفة بتصلحها لحالها بدون ما تفصل البيت كله.",
+            steps: [
+              "الخطوة 1: اذكر دالتين أنشأتهما في برنامجك.",
+              "الخطوة 2: قارن بين تكرار الكود وبين استدعاء الدالة.",
+              "الخطوة 3: حلّل كيف وفّر ذلك وقتاً عند تصحيح الأخطاء."
+            ],
+            map: ["تقسيم الكود لدوال", "منع التكرار", "سهولة الصيانة وتصحيح الأخطاء"]
+          },
+          assessorLooksFor: [
+            "مقارنة الكود المكرر بالكود المقسم إلى دوال مستقلة.",
+            "تحليل أثر ذلك على سهولة التعديل وتتبع الأخطاء (Debugging).",
+            "توضيح ذلك بمثال من مشروعك."
+          ],
+          weakExample: "الدوال مفيدة لأنها ترتب الكود وتجعله قصيراً.",
+          strongExample: "تقسيم عملية التحقق من المدخلات إلى دالة مستقلة منع تكرار 25 سطراً في ثلاثة أماكن، مما سمح بتعديل منطق التحقق مرة واحدة دون التأثير على بقية أجزاء البرنامج."
+        },
+        {
+          code: "D1",
+          level: "Distinction",
+          badgeClass: "badge-dist",
+          en: "Evaluate the efficiency of your algorithm and justify refinements after testing.",
+          ar: "قيّم كفاءة الخوارزمية التي طورتها وبرّر التحسينات التي أجريتها بعد الاختبار.",
+          adaptive: {
+            plain: "ببساطة: اعرض جدول اختبار برنامجك (مدخلات صحيحة وخاطئة)، واحكم على كفاءته، وبرّر التعديلات اللي عملتها لما اكتشفت خطأ أو بطء.",
+            scenario: "<strong>مثال من الواقع:</strong> لما جربت تدخل حروف بدل أرقام البرنامج انهار؛ أضفت معالجة أخطاء (Try/Except) فصار البرنامج ثابتاً. تبرير هذا التعديل هو المطلوب.",
+            steps: [
+              "الخطوة 1: اعرض 3 حالات اختبار (عادي، خاطئ، حدي).",
+              "الخطوة 2: قيّم سرعة واستقرار الخوارزمية.",
+              "الخطوة 3: برّر التعديل الذي أضفته بعد الاختبار."
+            ],
+            map: ["جدول اختبار الحالات", "تقييم الكفاءة والاستقرار", "تبرير التعديلات البرمجية"]
+          },
+          assessorLooksFor: [
+            "تقييم أداء البرنامج مع بيانات مختلفة (صحيحة، خاطئة، حدودية).",
+            "تبرير التعديلات التي تمت بعد اكتشاف الأخطاء.",
+            "اقتراح تحسينات مستقبلية للخوارزمية أو الواجهة."
+          ],
+          weakExample: "البرنامج يعمل بدون أخطاء بعد أن أصلحت المشكلة في الكود.",
+          strongExample: "أثناء اختبار الحالات الحدية (Boundary Testing)، تسبب إدخال نص بدلاً من رقم بتوقف البرنامج؛ لذا أضفنا معالجة الاستثناءات (Try/Except) مما رفع موثوقية البرنامج ومنع الانهيار المفاجئ."
+        }
+      ]
+    };
+
+    // حالة الشرح المتكيّف الحالية
+    const adaptiveModesOrder = ["plain", "scenario", "steps", "map"];
+    const adaptiveModeNames = {
+      plain: "لغة مبسطة",
+      scenario: "مثال من الواقع",
+      steps: "خطوات مرقمة",
+      map: "خريطة بصرية"
+    };
+    let currentAdaptiveMode = "plain";
+
+    // إحصائيات صعوبات الطلاب وأساليب الشرح المفيدة للمعلم
+    const confusionStats = { P1: 22, M1: 48, D1: 76 };
+    const helpfulStyleCounts = {
+      "لغة مبسطة": 34,
+      "مثال من الواقع": 52,
+      "خطوات مرقمة": 46,
+      "خريطة بصرية": 29
+    };
+
+    // مسودات الطالب
+    const studentDrafts = { P1: "", M1: "", D1: "" };
+
+    const writingHints = {
+      P1: "تلميح P1: ركّز على شرح الخطوات والمكونات بوضوح، واربط كل نقطة بمثال مباشر من مشروعك العملي.",
+      M1: "تلميح M1: لا تكتفِ بالوصف؛ قارن بين خيارين، واذكر الإيجابيات والسلبيات ولماذا كان هذا الخيار أنسب.",
+      D1: "تلميح D1: قيّم عملك بموضوعية، اذكر نتائج الاختبار، برّر قراراتك بالأدلة، واقترح تحسينات مستقبلية."
+    };
+
+    let evidenceItems = [
+      { title: "مخطط تصميم الواجهة الرئيسية (Wireframe)", criterion: "P1" }
+    ];
+
+    // التنقل بين الصفحات
+    function showPage(pageId, btnElement) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      if (btnElement) btnElement.classList.add("active");
+
+      if (pageId === "teacher") {
+        renderTeacherStats();
+        generateTeacherKit();
+      }
+      if (pageId === "portfolio") {
+        loadDraftForCriterion();
+        renderEvidenceList();
+        updateProgress();
+      }
+    }
+
+    function goToNav(pageId) {
+      const buttons = document.querySelectorAll(".nav-btn");
+      buttons.forEach(btn => {
+        if (btn.getAttribute("onclick").includes(pageId)) {
+          showPage(pageId, btn);
+        }
+      });
+    }
+
+    // تحديث قائمة المعايير في صفحة المفكك
+    function updateCriteriaOptions() {
+      const unit = document.getElementById("unitSelect").value;
+      const select = document.getElementById("criterionSelect");
+      select.innerHTML = "";
+
+      criteriaData[unit].forEach((item, index) => {
+        const opt = document.createElement("option");
+        opt.value = index;
+        opt.textContent = `${item.code} (${item.level}) - ${item.ar}`;
+        select.appendChild(opt);
+      });
+
+      currentAdaptiveMode = "plain";
+      renderCriterionDetails();
+    }
+
+    function getCurrentCriterionItem() {
+      const unit = document.getElementById("unitSelect").value;
+      const idx = document.getElementById("criterionSelect").value || 0;
+      return criteriaData[unit][idx];
+    }
+
+    function renderCriterionDetails() {
+      const item = getCurrentCriterionItem();
+
+      const checklistHtml = item.assessorLooksFor
+        .map(point => `
+          <label class="check-item">
+            <input type="checkbox" />
+            <span>${point}</span>
+          </label>
+        `)
+        .join("");
+
+      document.getElementById("criterionOutput").innerHTML = `
+        <div class="decoder-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span class="badge ${item.badgeClass}">${item.code} — مستوى ${item.level}</span>
+            <span class="small-muted">الخطوة 1: اقرأ المعيار ثم اختر أسلوب الشرح المناسب لك</span>
+          </div>
+          <p style="margin-top:10px; font-weight:700; color:#1e3a8a;">النص الأصلي: ${item.en}</p>
+          <p style="margin-top:4px; font-weight:700;">الترجمة المبسطة: ${item.ar}</p>
+        </div>
+
+        <!-- صندوق الشرح المتكيّف بالذكاء الاصطناعي -->
+        <div class="ai-companion-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <span class="badge badge-ai">مساعد الشرح المتكيّف AI</span>
+              <strong style="margin-right:6px; color:#4c1d95;">اختر كيف تحب أن تفهم هذا المعيار:</strong>
+            </div>
+            <button class="btn btn-warning" onclick="switchToNextAdaptiveMode('${item.code}')">
+              لم أفهم بعد — غيّر أسلوب الشرح تلقائياً
+            </button>
+          </div>
+
+          <div class="ai-modes-bar" id="aiModesBar">
+            <button class="mode-btn ${currentAdaptiveMode === 'plain' ? 'active' : ''}" onclick="setAdaptiveMode('plain')">1. لغة مبسطة</button>
+            <button class="mode-btn ${currentAdaptiveMode === 'scenario' ? 'active' : ''}" onclick="setAdaptiveMode('scenario')">2. مثال من الواقع</button>
+            <button class="mode-btn ${currentAdaptiveMode === 'steps' ? 'active' : ''}" onclick="setAdaptiveMode('steps')">3. خطوات مرقمة</button>
+            <button class="mode-btn ${currentAdaptiveMode === 'map' ? 'active' : ''}" onclick="setAdaptiveMode('map')">4. خريطة بصرية</button>
+          </div>
+
+          <div class="ai-response-area" id="aiAdaptiveContent"></div>
+
+          <div style="margin-top:12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="confirmUnderstood()">فهمت الفكرة! انتقل للتطبيق</button>
+              <button class="btn btn-outline" onclick="switchToNextAdaptiveMode('${item.code}')">جرّب أسلوباً آخر</button>
+            </div>
+            <span class="ai-guardrail-note">أنت تكتب العمل بنفسك — المساعد يشرح فقط ولا يولّد إجابة جاهزة للنسخ</span>
+          </div>
+          <div id="adaptiveFeedbackMsg"></div>
+        </div>
+
+        <div style="margin-top:18px;">
+          <h4>ماذا يريد المقيّم أن يرى في ملفك؟ (قائمة تحقق تفاعلية)</h4>
+          ${checklistHtml}
+        </div>
+
+        <div class="compare-box">
+          <div class="weak-example">
+            <strong>مثال ضعيف (لا يحقق المعيار بالكامل):</strong>
+            <p style="margin-top:6px;">"${item.weakExample}"</p>
+          </div>
+          <div class="strong-example">
+            <strong>مثال قوي (يحقق المعيار باحترافية):</strong>
+            <p style="margin-top:6px;">"${item.strongExample}"</p>
+          </div>
+        </div>
+      `;
+
+      renderAdaptiveContent();
+    }
+
+    function setAdaptiveMode(mode) {
+      currentAdaptiveMode = mode;
+      document.querySelectorAll(".mode-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", adaptiveModesOrder[idx] === mode);
+      });
+      renderAdaptiveContent();
+    }
+
+    function switchToNextAdaptiveMode(code) {
+      // تسجيل أن الطالب احتاج توضيحاً إضافياً في لوحة المعلم
+      confusionStats[code] = Math.min(98, (confusionStats[code] || 30) + 4);
+
+      const nextIndex = (adaptiveModesOrder.indexOf(currentAdaptiveMode) + 1) % adaptiveModesOrder.length;
+      setAdaptiveMode(adaptiveModesOrder[nextIndex]);
+
+      document.getElementById("adaptiveFeedbackMsg").innerHTML = `
+        <div class="alert-box alert-info">
+          تم تبديل أسلوب الشرح تلقائياً إلى: <strong>${adaptiveModeNames[currentAdaptiveMode]}</strong> وإرسال مؤشر مجمّع للمعلم أن المعيار <strong>${code}</strong> يحتاج توضيحاً.
+        </div>
+      `;
+    }
+
+    function confirmUnderstood() {
+      const styleLabel = adaptiveModeNames[currentAdaptiveMode];
+      helpfulStyleCounts[styleLabel] = (helpfulStyleCounts[styleLabel] || 10) + 1;
+
+      document.getElementById("adaptiveFeedbackMsg").innerHTML = `
+        <div class="alert-box alert-success">
+          رائع! تم تسجيل أن أسلوب <strong>"${styleLabel}"</strong> ساعدك في الفهم. يمكنك الآن الانتقال إلى صفحة <strong>"مساحة مشروعي"</strong> لكتابة فقرتك بنفسك.
+        </div>
+      `;
+    }
+
+    function renderAdaptiveContent() {
+      const item = getCurrentCriterionItem();
+      const box = document.getElementById("aiAdaptiveContent");
+      if (!box) return;
+
+      if (currentAdaptiveMode === "plain") {
+        box.innerHTML = `<p>${item.adaptive.plain}</p>`;
+      } else if (currentAdaptiveMode === "scenario") {
+        box.innerHTML = `<p>${item.adaptive.scenario}</p>`;
+      } else if (currentAdaptiveMode === "steps") {
+        const list = item.adaptive.steps.map(s => `<li style="margin-bottom:6px;">${s}</li>`).join("");
+        box.innerHTML = `<strong>خطة عمل مصغّرة للبدء:</strong><ul style="margin-right:20px; margin-top:8px;">${list}</ul>`;
+      } else if (currentAdaptiveMode === "map") {
+        const nodes = item.adaptive.map
+          .map(n => `<div class="map-node">${n}</div>`)
+          .join(`<span class="map-arrow">←</span>`);
+        box.innerHTML = `<strong>الخريطة الذهنية للمعيار:</strong><div class="visual-map">${nodes}</div>`;
+      }
+    }
+
+    // تحليل جملة مخصصة يلصقها الطالب بالذكاء الاصطناعي المتكيف
+    function analyzeCustomSentence() {
+      const rawText = document.getElementById("customBriefInput").value.trim();
+      const text = rawText.toLowerCase();
+      const out = document.getElementById("customSentenceResult");
+
+      if (!text) {
+        out.innerHTML = `<div class="alert-box alert-warn">الرجاء إدخال نص المعيار أولاً.</div>`;
+        return;
+      }
+
+      let levelBadge = `<span class="badge badge-pass">مستوى Pass</span>`;
+      let verbTitle = "Explain / Describe (شرح ووصف)";
+      let plainSummary = "المطلوب توضيح الفكرة أو الخطوات بلغة دقيقة وربطها بمثال عملي من مشروعك.";
+      let nextSteps = [
+        "1. حدّد المصطلحات التقنية في الجملة واشرح معنى كل مصطلح.",
+        "2. اذكر كيف يرتبط هذا المفهوم بمشروعك العملي.",
+        "3. أضف مثالاً أو لقطة شاشة تثبت تطبيقك."
+      ];
+
+      if (text.includes("evaluate") || text.includes("justify")) {
+        levelBadge = `<span class="badge badge-dist">مستوى Distinction</span>`;
+        verbTitle = "Evaluate / Justify (تقييم وتبرير بالأدلة)";
+        plainSummary = "المطلوب وزن الإيجابيات والسلبيات بالأدلة، ثم تبرير لماذا قرارك أو توصيتك هي الأنسب.";
+        nextSteps = [
+          "1. حدّد نقطتين أساسيتين أثّرتا على عملك أو ممارستك.",
+          "2. اذكر نقاط القوة والضعف في كل نقطة بناءً على اختبار أو دليل.",
+          "3. اختم بحكم واضح يبرر توصيتك النهائية."
+        ];
+      } else if (text.includes("analyse") || text.includes("analyze") || text.includes("compare")) {
+        levelBadge = `<span class="badge badge-merit">مستوى Merit</span>`;
+        verbTitle = "Analyse / Compare (تحليل ومقارنة)";
+        plainSummary = "المطلوب تفكيك الموضوع إلى عناصر، مقارنة البدائل، وتوضيح الأسباب والنتائج.";
+        nextSteps = [
+          "1. قارن بين خيارين أو عاملين مرتبطين بالمهمة.",
+          "2. اشرح سبب تفوّق أحد الخيارين في سياق مشروعك.",
+          "3. اربط التحليل بنتيجة عملية واضحة."
+        ];
+      }
+
+      out.innerHTML = `
+        <div class="ai-companion-box">
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span class="badge badge-ai">تحليل AI الفوري</span>
+            ${levelBadge}
+          </div>
+          <p style="margin-top:10px;"><strong>الفعل المفتاحي:</strong> ${verbTitle}</p>
+          <p style="margin-top:4px;"><strong>الشرح المبسط:</strong> ${plainSummary}</p>
+          <div class="ai-response-area">
+            <strong>خطواتك القادمة للبدء (بدون كتابة الحل عنك):</strong>
+            <p style="margin-top:6px;">${nextSteps.join("<br />")}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // مساحة مشروع الطالب
+    function loadDraftForCriterion() {
+      const crit = document.getElementById("projectCriterion").value;
+      document.getElementById("writingPromptHint").textContent = writingHints[crit];
+      document.getElementById("draftText").value = studentDrafts[crit] || "";
+      document.getElementById("smartCheckOutput").innerHTML = "";
+    }
+
+    function saveDraft() {
+      const crit = document.getElementById("projectCriterion").value;
+      studentDrafts[crit] = document.getElementById("draftText").value.trim();
+      updateProgress();
+      document.getElementById("smartCheckOutput").innerHTML = `
+        <div class="alert-box alert-success">تم حفظ مسودة المعيار <strong>${crit}</strong> بنجاح.</div>
+      `;
+    }
+
+    function runSmartCheck() {
+      const crit = document.getElementById("projectCriterion").value;
+      const text = document.getElementById("draftText").value.trim();
+      const out = document.getElementById("smartCheckOutput");
+
+      if (text.length < 40) {
+        out.innerHTML = `
+          <div class="alert-box alert-warn">
+            النص قصير جداً (${text.length} حرفاً). تأكد من تفصيل إجابتك وربطها بأمثلة وأدلة من مشروعك.
+          </div>
+        `;
+        return;
+      }
+
+      const keywords = {
+        P1: ["مثال", "خطوات", "يستخدم", "وظيفة", "تصميم", "شبكة", "برنامج"],
+        M1: ["مقارنة", "إيجابيات", "سلبيات", "تحليل", "بينما", "أفضل", "تأثير"],
+        D1: ["تقييم", "نبرر", "تبرير", "اختبار", "تحسين", "مستقبلاً", "نقاط الضعف"]
+      };
+
+      const matched = keywords[crit].filter(word => text.includes(word));
+      if (matched.length >= 2) {
+        out.innerHTML = `
+          <div class="alert-box alert-success">
+            ممتاز! مسودتك للمعيار <strong>${crit}</strong> تحتوي على مؤشرات قوية (${matched.join("، ")}). تأكد فقط من ربط دليل عملي في الخزنة.
+          </div>
+        `;
+      } else {
+        out.innerHTML = `
+          <div class="alert-box alert-warn">
+            تنبيه: النص مكتوب، لكنه يفتقر لبعض الكلمات المفتاحية الخاصة بمستوى <strong>${crit}</strong> (مثل: ${keywords[crit].slice(0, 4).join("، ")}). حاول تعميق التحليل أو التبرير.
+          </div>
+        `;
+      }
+    }
+
+    function addEvidence() {
+      const title = document.getElementById("evidenceTitle").value.trim();
+      const criterion = document.getElementById("evidenceCriterion").value;
+      if (!title) return;
+
+      evidenceItems.push({ title, criterion });
+      document.getElementById("evidenceTitle").value = "";
+      renderEvidenceList();
+      updateProgress();
+    }
+
+    function renderEvidenceList() {
+      const container = document.getElementById("evidenceList");
+      container.innerHTML = evidenceItems
+        .map(item => `<div class="evidence-tag"><strong>[${item.criterion}]</strong> ${item.title}</div>`)
+        .join("");
+    }
+
+    function updateProgress() {
+      let score = 0;
+      if (studentDrafts.P1.length >= 40) score += 25;
+      if (studentDrafts.M1.length >= 40) score += 25;
+      if (studentDrafts.D1.length >= 40) score += 25;
+      if (evidenceItems.length >= 2) score += 25;
+
+      document.getElementById("unitProgressBar").style.width = score + "%";
+      document.getElementById("unitProgressText").textContent = `نسبة جاهزية ملف الوحدة للتسليم: ${score}%`;
+    }
+
+    // لوحة المعلم
+    function renderTeacherStats() {
+      const container = document.getElementById("teacherStatsContainer");
+      const items = [
+        { code: "D1 (التقييم والتبرير)", val: confusionStats.D1, color: "#d97706" },
+        { code: "M1 (التحليل والمقارنة)", val: confusionStats.M1, color: "#1d4ed8" },
+        { code: "P1 (الشرح الأساسي)", val: confusionStats.P1, color: "#0d9488" }
+      ];
+
+      container.innerHTML = items
+        .map(item => `
+          <div class="stat-row">
+            <div class="stat-header">
+              <span>${item.code}</span>
+              <span>${item.val}% من الطلاب طلبوا تغييراً في أسلوب الشرح</span>
+            </div>
+            <div class="bar-bg">
+              <div class="bar-fill" style="width:${item.val}%; background:${item.color};"></div>
+            </div>
+          </div>
+        `)
+        .join("");
+
+      document.getElementById("teacherRecommendation").textContent =
+        `توصية ذكية للحصة القادمة: المعيار D1 هو الأكثر صعوبة بنسبة ${confusionStats.D1}% — يُنصح بعرض مثال واقعي وخريطة مقارنة بين التحليل والتقييم المبرر.`;
+
+      const stylesDiv = document.getElementById("helpfulStylesStats");
+      stylesDiv.innerHTML = Object.entries(helpfulStyleCounts)
+        .map(([name, count]) => `<span class="badge badge-ai">${name}: ${count} طالب</span>`)
+        .join("");
+    }
+
+    function generateTeacherKit() {
+      const code = document.getElementById("teacherLessonSelect").value;
+      const kits = {
+        D1: `
+          <strong>خطة شرح معيار D1 (10 دقائق في بداية الحصة):</strong><br />
+          1. اشرح للطلاب أن D1 ليس "إعادة شرح المشروع"، بل الإجابة على سؤال: <em>"هل نجح الحل ولماذا؟"</em><br />
+          2. اعرض مثالاً يربط نتيجة الاختبار بتبرير القرار الهندسي أو البرمجي.<br />
+          3. <strong>سؤال نقاش سريع للصف:</strong> "لو أعدت بناء هذا المشروع من الصفر، ما القرار الذي ستغيّره ولماذا؟"
+        `,
+        M1: `
+          <strong>خطة شرح معيار M1 (10 دقائق في بداية الحصة):</strong><br />
+          1. اطلب من الطلاب وضع جدول مقارنة من عمودين (الخيار المستخدم مقابل البديل).<br />
+          2. ركّز على ربط كل ميزة تقنية بأثرها المباشر على الأداء أو المستخدم.<br />
+          3. <strong>سؤال نقاش سريع للصف:</strong> "ما العيب الوحيد في الأداة أو التصميم الذي اخترته؟"
+        `,
+        P1: `
+          <strong>خطة شرح معيار P1 (10 دقائق في بداية الحصة):</strong><br />
+          1. قسّم المطلوب إلى 3 عناوين فرعية واضحة في التقرير.<br />
+          2. أكّد على ضرورة وجود لقطة شاشة أو مثال تطبيقي تحت كل شرح.<br />
+          3. <strong>سؤال نقاش سريع للصف:</strong> "ما الهدف الأساسي من كل عنصر أضفته في مشروعك؟"
+        `
+      };
+      document.getElementById("teacherKitOutput").innerHTML = kits[code];
+    }
+
+    // تهيئة أولية عند فتح الصفحة
+    updateCriteriaOptions();
+    loadDraftForCriterion();
+    renderEvidenceList();
+    updateProgress();
+  </script>
+</body>
+</html>
